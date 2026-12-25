@@ -2,7 +2,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react-native';
 import { useForm, type Control } from 'react-hook-form';
-import { StatusBar } from 'react-native';
+import { DeviceEventEmitter, KeyboardAvoidingView, StatusBar, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ErrorBoundary } from '@/app/ErrorBoundary';
 import { FormDatePicker } from '@/components/form/FormDatePicker';
@@ -143,6 +143,35 @@ describe('khung màn hình', () => {
     expect(screen.queryByLabelText('Quay lại')).toBeNull();
     fireEvent.press(screen.getByLabelText('Thông báo'));
     expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  test('bàn phím hiện lên thì khung thu lại vừa đủ, tính cả phần header', async () => {
+    renderScreen(() => (
+      <Screen header={<AppHeader title="Đơn hàng" />}>
+        <Text>Nội dung</Text>
+      </Screen>
+    ));
+    const frame = screen.UNSAFE_getByType(KeyboardAvoidingView);
+
+    // Header phải nằm trong khung, nếu không sẽ hụt đúng bằng chiều cao header
+    expect(frame.findAllByType(AppHeader)).toHaveLength(1);
+
+    // Màn cao 844, bàn phím chiếm 300 ở đáy
+    await act(async () => {
+      frame
+        .findAll(node => typeof node.type === 'string')[0]
+        .props.onLayout({
+          persist: () => undefined,
+          nativeEvent: { layout: { x: 0, y: 0, width: 390, height: 844 } },
+        });
+      DeviceEventEmitter.emit('keyboardWillShow', {
+        duration: 0,
+        easing: 'keyboard',
+        endCoordinates: { screenX: 0, screenY: 544, width: 390, height: 300 },
+      });
+    });
+    const root = frame.findAll(node => typeof node.type === 'string')[0];
+    expect(StyleSheet.flatten(root.props.style).paddingBottom).toBe(300);
   });
 
   test('tab ngang chuyển trang khi bấm', () => {

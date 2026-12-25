@@ -7,15 +7,15 @@
 
 **Chưa đạt chuẩn senior.** Khung dự án đúng hướng: chia theo feature, `shared` tách riêng, có TanStack Query, Zustand và theme có type. Nhưng 4 phần dưới đây phải sửa trước khi dùng làm base cho dự án khác.
 
-| Phần | Đánh giá | Lý do chính |
-|---|---|---|
-| Đăng nhập, phiên, token | ❌ Chưa đạt | Sai mật khẩu gây vòng lặp gọi API, đăng xuất không xóa token |
-| Thông báo lỗi | ❌ Chưa đạt | Toast không hiện, mọi lỗi HTTP ra cùng một câu |
-| Hook responsive | ❌ Chưa đạt | Nhận điện thoại xoay ngang là tablet, 3 cơ chế scale chạy song song |
-| Component dùng chung | ⚠️ Một phần | Có bug hiển thị, trùng lặp, lẫn nghiệp vụ dự án cũ |
-| Cấu trúc thư mục | ⚠️ Gần đạt | Chia tầng tốt, còn 2 import sai tầng, 1 vòng import, 27 file không dùng |
-| Cấu hình, CI, test | ❌ Chưa đạt | Không có môi trường staging, CI không chạy lint/test/tsc, chưa có test cho auth |
-| TypeScript, ESLint | ✅ Đạt | `tsc` và `eslint` không có lỗi, nhưng còn 83 chỗ `any` |
+| Phần                    | Đánh giá    | Lý do chính                                                                     |
+| ----------------------- | ----------- | ------------------------------------------------------------------------------- |
+| Đăng nhập, phiên, token | ❌ Chưa đạt | Sai mật khẩu gây vòng lặp gọi API, đăng xuất không xóa token                    |
+| Thông báo lỗi           | ❌ Chưa đạt | Toast không hiện, mọi lỗi HTTP ra cùng một câu                                  |
+| Hook responsive         | ❌ Chưa đạt | Nhận điện thoại xoay ngang là tablet, 3 cơ chế scale chạy song song             |
+| Component dùng chung    | ⚠️ Một phần | Có bug hiển thị, trùng lặp, lẫn nghiệp vụ dự án cũ                              |
+| Cấu trúc thư mục        | ⚠️ Gần đạt  | Chia tầng tốt, còn 2 import sai tầng, 1 vòng import, 27 file không dùng         |
+| Cấu hình, CI, test      | ❌ Chưa đạt | Không có môi trường staging, CI không chạy lint/test/tsc, chưa có test cho auth |
+| TypeScript, ESLint      | ✅ Đạt      | `tsc` và `eslint` không có lỗi, nhưng còn 83 chỗ `any`                          |
 
 **Cách đọc:** 🧪 là lỗi đã tái hiện bằng test, 👀 là kết luận từ đọc code. Mức ưu tiên: P0 sửa ngay, P1 sửa trước khi làm tính năng mới, P2 dọn dẹp để dễ mở rộng.
 
@@ -125,14 +125,14 @@ File chính: `src/shared/hooks/useResponsiveSize.ts`
 
 ### 3.1. Kết quả đo hook hiện tại 🧪
 
-| Màn hình | `isTablet` | `font(16)` | `padding(16)` | `scale(50)` | Nhận xét |
-|---|---|---|---|---|---|
-| iPhone 14 dọc, 390x844 | false | 16 | 16 | 50 | Đúng |
-| **iPhone 14 ngang, 844x390** | **true** | **20** | **23** | **108** | Sai, đây là điện thoại |
-| **iPhone 15 Pro Max ngang, 932x430** | **true** | **20** | **23** | **119** | Sai |
-| **Tablet 7 inch, 600x960** | **false** | 18 | 19 | 77 | Sai, phải là tablet |
-| **iPad mini dọc, 744x1133** | **false** | 18 | 19 | 95 | Sai, xoay ngang lại thành tablet |
-| iPad Pro 12.9, 1024x1366 | true | 20 | 23 | **131** | `scale` không có giới hạn |
+| Màn hình                             | `isTablet` | `font(16)` | `padding(16)` | `scale(50)` | Nhận xét                         |
+| ------------------------------------ | ---------- | ---------- | ------------- | ----------- | -------------------------------- |
+| iPhone 14 dọc, 390x844               | false      | 16         | 16            | 50          | Đúng                             |
+| **iPhone 14 ngang, 844x390**         | **true**   | **20**     | **23**        | **108**     | Sai, đây là điện thoại           |
+| **iPhone 15 Pro Max ngang, 932x430** | **true**   | **20**     | **23**        | **119**     | Sai                              |
+| **Tablet 7 inch, 600x960**           | **false**  | 18         | 19            | 77          | Sai, phải là tablet              |
+| **iPad mini dọc, 744x1133**          | **false**  | 18         | 19            | 95          | Sai, xoay ngang lại thành tablet |
+| iPad Pro 12.9, 1024x1366             | true       | 20         | 23            | **131**     | `scale` không có giới hạn        |
 
 App đang cho xoay ngang trên cả iOS và Android nên người dùng gặp được lỗi này.
 
@@ -185,7 +185,7 @@ export const createResponsive = (width: number, height: number) => {
     space: scaleWith(0.5, [0.85, 1.2], [1.15, 1.45]),
     size: scaleWith(0.5, [0.88, 1.15], [1.1, 1.3]),
     containerWidth: Math.min(width * 0.92, 640),
-    select: <T,>(o: { phone: T; tablet?: T }): T =>
+    select: <T>(o: { phone: T; tablet?: T }): T =>
       isTablet && o.tablet !== undefined ? o.tablet : o.phone,
   };
 };
@@ -207,14 +207,14 @@ export const useResponsive = (): Responsive => {
 };
 ```
 
-| Màn hình | `isTablet` | `font(16)` | `space(16)` | `size(50)` | `containerWidth` |
-|---|---|---|---|---|---|
-| 320x568 | false | 15 | 15 | 46 | 294 |
-| 390x844 | false | 16 | 16 | 50 | 359 |
-| 844x390 (xoay ngang) | false | 16 | 16 | 50 | 640 |
-| 600x960 | true | 18 | 20 | 63 | 552 |
-| 744x1133 | true | 20 | 23 | 65 | 640 |
-| 1366x1024 | true | 20 | 23 | 65 | 640 |
+| Màn hình             | `isTablet` | `font(16)` | `space(16)` | `size(50)` | `containerWidth` |
+| -------------------- | ---------- | ---------- | ----------- | ---------- | ---------------- |
+| 320x568              | false      | 15         | 15          | 46         | 294              |
+| 390x844              | false      | 16         | 16          | 50         | 359              |
+| 844x390 (xoay ngang) | false      | 16         | 16          | 50         | 640              |
+| 600x960              | true       | 18         | 20          | 63         | 552              |
+| 744x1133             | true       | 20         | 23          | 65         | 640              |
+| 1366x1024            | true       | 20         | 23          | 65         | 640              |
 
 Cách chuyển: thêm hook mới cạnh hook cũ, đổi `create-styles.ts` sang hook mới, chuyển từng component, cuối cùng xóa hook cũ.
 
@@ -308,24 +308,24 @@ Một số là component của base mà dự án sau có thể cần, như `Cust
 
 ## 6. Chỗ lằng nhằng và cách làm gọn
 
-| Xong | Chỗ | Rối ở đâu | Cách làm gọn |
-|---|---|---|---|
-| [ ] | `InfoBox.tsx`, 744 dòng | 6 kiểu giao diện, khoảng 20 prop, tạo lại style mỗi lần render | Tách mỗi kiểu thành một card riêng, dùng chung `Card` |
-| [ ] | `MainLayout.tsx` | Có `config`, cờ kiểu cũ, `headerProps`, `headerNode` và cả xử lý tab | Chỉ giữ `header`, `scroll`, `children` |
-| [ ] | `create-styles.ts` | Tham số cũ còn ở 15 chỗ, thêm 7 chỗ gọi `useStyles(theme)`, tên phụ `makeStyles`, ghi ref lúc render | Một hàm `createStyles((theme, rs) => ...)`; phần động viết inline |
-| [ ] | `useBaseMutation` | Vừa `onSuccess` vừa `onSuccessCallback`, nhiều `any` | Dùng thẳng `useMutation`; toast lỗi đặt ở `MutationCache` |
-| [ ] | `useBaseQuery` | `errorMessage` không dùng, `showSuccessToast` chỉ log, tự retry sai | Xóa, dùng thẳng `useQuery` |
-| [ ] | `useBaseForm` | Bọc lại hàm có sẵn của React Hook Form bằng `any` | Dùng thẳng `useForm`; giữ các ô `FormInput`. Muốn kiểm tra bằng schema thì thêm `zod` (chưa cài) |
-| [ ] | `errorHandler` | Class vừa đổi lỗi, vừa đếm, vừa hiện toast, vừa kiểm tra form | Một hàm `getErrorMessage(error)` |
-| [ ] | `auth.service` và `useAuth` | Class singleton dễ mất `this` | Dùng các hàm thường: `authApi.login`, `authApi.logout` |
-| [ ] | HTTP client | `axiosInstance`, `httpClient` cũ vẫn export, có tùy chọn không dùng | Chỉ giữ `createHttpClient` |
-| [ ] | Splash | `SplashService` cộng `useSplashScreen`, khoảng 150 dòng | Gọi hàm ẩn splash một lần trong `app-root` |
-| [ ] | `navigationConfig` và `routes.ts` | Hai lớp hằng số, còn route đã xóa | Chỉ giữ ParamList và một file tên route |
-| [ ] | Type tự viết | 4 file `.d.ts` che type thật của thư viện, đã giấu lỗi P1-15 | Xóa 4 file, sửa lỗi `tsc` vừa lộ ra |
-| [ ] | `AppNavigationParamList` | Gộp phẳng mọi stack nên cho phép điều hướng sai | Dùng `NavigatorScreenParams` lồng nhau |
-| [ ] | `SwipeableItem.tsx` | Code trái và phải lặp nhau, animation rỗng | Một component `SwipeAction` nhận `side` |
-| [ ] | `pdfUtils.ts:16-24` | Đọc cả file PDF thành base64 qua JS, tốn bộ nhớ | Tải thẳng xuống file bằng `config({ path })` |
-| [ ] | `useMemo`, `useCallback`, `memo` | 173 dòng trong `components`, không có số đo đi kèm | Không thêm mới; chỉ giữ chỗ đo được là có ích |
+| Xong | Chỗ                               | Rối ở đâu                                                                                            | Cách làm gọn                                                                                     |
+| ---- | --------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| [ ]  | `InfoBox.tsx`, 744 dòng           | 6 kiểu giao diện, khoảng 20 prop, tạo lại style mỗi lần render                                       | Tách mỗi kiểu thành một card riêng, dùng chung `Card`                                            |
+| [ ]  | `MainLayout.tsx`                  | Có `config`, cờ kiểu cũ, `headerProps`, `headerNode` và cả xử lý tab                                 | Chỉ giữ `header`, `scroll`, `children`                                                           |
+| [ ]  | `create-styles.ts`                | Tham số cũ còn ở 15 chỗ, thêm 7 chỗ gọi `useStyles(theme)`, tên phụ `makeStyles`, ghi ref lúc render | Một hàm `createStyles((theme, rs) => ...)`; phần động viết inline                                |
+| [ ]  | `useBaseMutation`                 | Vừa `onSuccess` vừa `onSuccessCallback`, nhiều `any`                                                 | Dùng thẳng `useMutation`; toast lỗi đặt ở `MutationCache`                                        |
+| [ ]  | `useBaseQuery`                    | `errorMessage` không dùng, `showSuccessToast` chỉ log, tự retry sai                                  | Xóa, dùng thẳng `useQuery`                                                                       |
+| [ ]  | `useBaseForm`                     | Bọc lại hàm có sẵn của React Hook Form bằng `any`                                                    | Dùng thẳng `useForm`; giữ các ô `FormInput`. Muốn kiểm tra bằng schema thì thêm `zod` (chưa cài) |
+| [ ]  | `errorHandler`                    | Class vừa đổi lỗi, vừa đếm, vừa hiện toast, vừa kiểm tra form                                        | Một hàm `getErrorMessage(error)`                                                                 |
+| [ ]  | `auth.service` và `useAuth`       | Class singleton dễ mất `this`                                                                        | Dùng các hàm thường: `authApi.login`, `authApi.logout`                                           |
+| [ ]  | HTTP client                       | `axiosInstance`, `httpClient` cũ vẫn export, có tùy chọn không dùng                                  | Chỉ giữ `createHttpClient`                                                                       |
+| [ ]  | Splash                            | `SplashService` cộng `useSplashScreen`, khoảng 150 dòng                                              | Gọi hàm ẩn splash một lần trong `app-root`                                                       |
+| [ ]  | `navigationConfig` và `routes.ts` | Hai lớp hằng số, còn route đã xóa                                                                    | Chỉ giữ ParamList và một file tên route                                                          |
+| [ ]  | Type tự viết                      | 4 file `.d.ts` che type thật của thư viện, đã giấu lỗi P1-15                                         | Xóa 4 file, sửa lỗi `tsc` vừa lộ ra                                                              |
+| [ ]  | `AppNavigationParamList`          | Gộp phẳng mọi stack nên cho phép điều hướng sai                                                      | Dùng `NavigatorScreenParams` lồng nhau                                                           |
+| [ ]  | `SwipeableItem.tsx`               | Code trái và phải lặp nhau, animation rỗng                                                           | Một component `SwipeAction` nhận `side`                                                          |
+| [ ]  | `pdfUtils.ts:16-24`               | Đọc cả file PDF thành base64 qua JS, tốn bộ nhớ                                                      | Tải thẳng xuống file bằng `config({ path })`                                                     |
+| [ ]  | `useMemo`, `useCallback`, `memo`  | 173 dòng trong `components`, không có số đo đi kèm                                                   | Không thêm mới; chỉ giữ chỗ đo được là có ích                                                    |
 
 ---
 

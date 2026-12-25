@@ -1,7 +1,7 @@
 import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
 import { useIsFocused } from '@react-navigation/native';
 import { useContext, type ReactNode } from 'react';
-import { KeyboardAvoidingView, ScrollView, StatusBar, View } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, StatusBar } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 import { createStyles } from '@/shared/theme/create-styles';
 import { useTheme } from '@/shared/theme/use-theme';
@@ -32,29 +32,28 @@ export const Screen = ({ header, scroll = false, children, testID }: ScreenProps
   }
 
   return (
-    <View style={styles.screen} testID={testID}>
+    // Khung tránh bàn phím phải bọc cả header, nếu không sẽ tính hụt đúng bằng chiều cao header
+    <KeyboardAvoidingView behavior="padding" style={styles.screen} testID={testID}>
       {/* Header có nền đậm nên chữ thanh trạng thái phải sáng. Chỉ màn đang mở mới được đổi. */}
       {isFocused && (
         <StatusBar barStyle={header || theme.isDark ? 'light-content' : 'dark-content'} />
       )}
       {header}
       <SafeAreaView edges={edges} style={styles.fill}>
-        <KeyboardAvoidingView behavior="padding" style={styles.fill}>
-          {scroll ? (
-            <ScrollView
-              contentContainerStyle={styles.scrollContent}
-              // Đang mở bàn phím mà bấm nút thì nút ăn ngay, không phải bấm hai lần
-              keyboardShouldPersistTaps="handled"
-              showsVerticalScrollIndicator={false}
-            >
-              {children}
-            </ScrollView>
-          ) : (
-            children
-          )}
-        </KeyboardAvoidingView>
+        {scroll ? (
+          <ScrollView
+            contentContainerStyle={styles.scrollContent}
+            // Đang mở bàn phím mà bấm nút thì nút ăn ngay, không phải bấm hai lần
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}
+          >
+            {children}
+          </ScrollView>
+        ) : (
+          children
+        )}
       </SafeAreaView>
-    </View>
+    </KeyboardAvoidingView>
   );
 };
 
