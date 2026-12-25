@@ -30,5 +30,16 @@ target 'BaseReactNative083' do
       :mac_catalyst_enabled => false,
       # :ccache_enabled => true
     )
+
+    # Bản Debug đọc .env, bản Release đọc .env.production.
+    # Build staging: ENVFILE=.env.staging pod install
+    env_files = { 'Debug' => '.env', 'Release' => '.env.production' }
+    installer.pods_project.targets.each do |target|
+      next unless target.name == 'react-native-config'
+
+      target.build_configurations.each do |config|
+        config.build_settings['ENVFILE'] = ENV['ENVFILE'] || env_files[config.name]
+      end
+    end
   end
 end

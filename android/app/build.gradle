@@ -2,6 +2,18 @@ apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
 
+// Mỗi kiểu build đọc một file môi trường. Muốn build staging: ENVFILE=.env.staging yarn android
+project.ext.envConfigFiles = [
+    debug: ".env",
+    release: ".env.production",
+]
+apply from: project(':react-native-config').projectDir.getPath() + "/dotenv.gradle"
+
+// Chỉ đóng gói hai bộ icon mà `Icon.tsx` dùng, thay vì cả 19 bộ
+project.ext.vectoricons = [
+    iconFontNames: ['Feather.ttf', 'MaterialCommunityIcons.ttf']
+]
+
 /**
  * This is the configuration block to customize your React Native Android app.
  * By default you don't need to apply any configuration, just uncomment the lines you need.
@@ -57,7 +69,7 @@ react {
 /**
  * Set this to true to Run Proguard on Release builds to minify the Java bytecode.
  */
-def enableProguardInReleaseBuilds = false
+def enableProguardInReleaseBuilds = true
 
 /**
  * The preferred build flavor of JavaScriptCore (JSC)
@@ -71,6 +83,31 @@ def enableProguardInReleaseBuilds = false
  * this variant is about 6MiB larger per architecture than default.
  */
 def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
+
+/**
+ * Khóa ký bản release, đọc từ biến môi trường hoặc ~/.gradle/gradle.properties.
+ * Không bao giờ đưa khóa hay mật khẩu vào git.
+ */
+def releaseSigning = [
+    storeFile    : System.getenv("RELEASE_STORE_FILE") ?: findProperty("RELEASE_STORE_FILE"),
+    storePassword: System.getenv("RELEASE_STORE_PASSWORD") ?: findProperty("RELEASE_STORE_PASSWORD"),
+    keyAlias     : System.getenv("RELEASE_KEY_ALIAS") ?: findProperty("RELEASE_KEY_ALIAS"),
+    keyPassword  : System.getenv("RELEASE_KEY_PASSWORD") ?: findProperty("RELEASE_KEY_PASSWORD"),
+]
+def hasReleaseSigning = releaseSigning.values().every { it }
+
+// Thiếu khóa thì dừng ngay, không lặng lẽ ký bằng khóa debug rồi đưa nhầm lên store
+gradle.taskGraph.whenReady { graph ->
+    def isReleaseBuild = graph.allTasks.any {
+        it.project == project && it.name in ["packageRelease", "packageReleaseBundle"]
+    }
+    if (isReleaseBuild && !hasReleaseSigning) {
+        throw new GradleException(
+            "Thiếu khóa ký release. Khai báo RELEASE_STORE_FILE, RELEASE_STORE_PASSWORD, " +
+            "RELEASE_KEY_ALIAS và RELEASE_KEY_PASSWORD, xem README.md."
+        )
+    }
+}
 
 android {
     ndkVersion rootProject.ext.ndkVersion
@@ -92,16 +129,23 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        release {
+            if (hasReleaseSigning) {
+                storeFile file(releaseSigning.storeFile)
+                storePassword releaseSigning.storePassword
+                keyAlias releaseSigning.keyAlias
+                keyPassword releaseSigning.keyPassword
+            }
+        }
     }
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
         }
         release {
-            // Caution! In production, you need to generate your own keystore file.
-            // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.release
             minifyEnabled enableProguardInReleaseBuilds
+            shrinkResources enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
     }

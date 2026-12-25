@@ -23,10 +23,11 @@ class MainActivity : ReactActivity() {
       DefaultReactActivityDelegate(this, mainComponentName, fabricEnabled)
 
   /**
-   * SPLASH SCREEN: Init RNBootSplash khi activity khởi tạo
+   * Hiện ảnh chờ trong lúc app khởi động. Truyền `null` thay cho `savedInstanceState` vì
+   * react-native-screens không khôi phục được màn hình cũ, truyền vào là app bị tắt khi mở lại.
    */
   override fun onCreate(savedInstanceState: Bundle?) {
-    RNBootSplash.init(this, R.style.AppTheme) // Sử dụng AppTheme hiện tại
-    super.onCreate(savedInstanceState)
+    RNBootSplash.init(this, R.style.AppTheme)
+    super.onCreate(null)
   }
 }

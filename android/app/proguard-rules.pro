@@ -8,3 +8,6 @@
 #   http://developer.android.com/guide/developing/tools/proguard.html
 
 # Add any project specific keep options here:
+
+# react-native-config đọc BuildConfig bằng tên lúc chạy, đổi tên là mất hết biến môi trường
+-keep class com.basereactnative083.BuildConfig { *; }
