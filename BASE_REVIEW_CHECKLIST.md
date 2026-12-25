@@ -42,7 +42,8 @@
 
 ## 3. Đã chạy thử và chưa chạy thử
 
-- [ ] Build Android release: đang chạy thử, chưa có kết quả
+- [x] Build Android release (arm64, có R8): thành công, APK 23,6 MB, ký bằng khóa truyền từ biến môi trường
+- [x] Xem bên trong APK: đọc đúng `.env.production`, chỉ có 2 bộ icon, chặn HTTP thường, tắt backup, thư viện native căn 16 KB theo yêu cầu của Google Play
 - [x] Build release thiếu khóa ký: dừng ngay và báo rõ thiếu biến nào
 - [x] Clone sạch từ GitHub rồi chạy `yarn install` và `yarn verify`: qua hết
 - [x] Đóng gói JS cho Android và iOS bằng `react-native bundle`: qua
