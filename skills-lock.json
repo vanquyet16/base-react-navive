@@ -1,60 +1,196 @@
 {
-  "version": 1,
   "skills": {
     "accessibility": {
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "computedHash": "c668809f5df57feb87cc06f1bc37fb340d1d92e26bacb6edbeab9258d22e76a5",
+      "installMode": "copy",
+      "ref": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "skillPath": "skills/accessibility/SKILL.md",
       "source": "addyosmani/web-quality-skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "bffe3d08cfe92ebad63699f74ce29e35c19850ebfbf474c1463183cfe34d6a09"
+      "sourceType": "github"
+    },
+    "agent-device": {
+      "commit": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+      "computedHash": "66db9bb1825e9ce14b9251f08b0240ad1959777236d0119e636192a9c356017e",
+      "installMode": "copy",
+      "ref": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+      "skillPath": "plugins/vendored/.agents/skills/agent-device/SKILL.md",
+      "source": "callstackincubator/agent-skills",
+      "sourceType": "github"
+    },
+    "assess-react-native-migration": {
+      "commit": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+      "computedHash": "ebc1e557c84deb3c22e9df39fffb3876f33ec4a3ac1441b6f059031c5264e4f4",
+      "installMode": "copy",
+      "ref": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+      "skillPath": "skills/assess-react-native-migration/SKILL.md",
+      "source": "callstackincubator/agent-skills",
+      "sourceType": "github"
     },
     "composition-patterns": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "0eb0e71ba7336ff7648a29a10384757be292de71b43549986f880a332c91399e",
+      "installMode": "copy",
+      "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "skillName": "vercel-composition-patterns",
+      "skillPath": "skills/composition-patterns/SKILL.md",
       "source": "vercel-labs/agent-skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "c124390cc3441844903ada94cb5820b23d922f2d0ad34e01e029e410197c8a32"
+      "sourceType": "github"
+    },
+    "create-react-native-library": {
+      "commit": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+      "computedHash": "949f38c137d9bbaf8e7d6c8d0869c489e1d4a7e52edec7c9c74ac8631fdfe1a2",
+      "installMode": "copy",
+      "ref": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+      "skillPath": "skills/create-react-native-library/SKILL.md",
+      "source": "callstackincubator/agent-skills",
+      "sourceType": "github"
     },
     "design-mobile-apps": {
+      "commit": "fd46bd2eaf28707c339eda1f6b832a12b2b63e5a",
+      "computedHash": "ef64eb13dcd896f2c264aced259581b42d67b907860f18e714ae0a6fb695aac9",
+      "installMode": "copy",
+      "ref": "fd46bd2eaf28707c339eda1f6b832a12b2b63e5a",
+      "skillName": "sleek-design-mobile-apps",
+      "skillPath": "skills/design-mobile-apps/SKILL.md",
       "source": "sleekdotdesign/agent-skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "8ad96e3ae91f09355837322681a0bcb01ab6caadb7a6db663b47bf7185c72ea3"
+      "sourceType": "github"
+    },
+    "dogfood": {
+      "commit": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+      "computedHash": "5e9d0fb7bf7e02beb6a155f064b36f728ab1263d2b2e135faa1e5fbe20e4d77a",
+      "installMode": "copy",
+      "ref": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+      "skillPath": "plugins/vendored/.agents/skills/dogfood/SKILL.md",
+      "source": "callstackincubator/agent-skills",
+      "sourceType": "github"
     },
     "frontend-design": {
+      "computedHash": "",
       "source": "anthropics/skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "82fb11a63fb1e35ee2469516ed02d54695f783115b1540c0e783197af4240a3a"
+      "sourceType": "autoskills-registry"
+    },
+    "github-actions": {
+      "commit": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+      "computedHash": "ad180ec4e5dbc0b73695c269cd9e1bae465222ab7afb27ea4df2c162efcaadee",
+      "installMode": "copy",
+      "ref": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+      "skillPath": "skills/github-actions/SKILL.md",
+      "source": "callstackincubator/agent-skills",
+      "sourceType": "github"
     },
     "nodejs-backend-patterns": {
+      "computedHash": "",
       "source": "wshobson/agents",
-      "sourceType": "autoskills-registry",
-      "computedHash": "710a5e6f83c46e8f6c43356df55c143a7375c4414559a581654ce51709138c55"
+      "sourceType": "autoskills-registry"
     },
     "nodejs-best-practices": {
+      "computedHash": "",
       "source": "sickn33/antigravity-awesome-skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "7361ab02fb6b09913e3bdd9cf61c629ed6c17de9485e6a781054e5d437ccfc29"
+      "sourceType": "autoskills-registry"
     },
     "react-best-practices": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "985a3b8d9d64501c8e2b950542fa66a7875569302330e0f057fb5dc37707158c",
+      "installMode": "copy",
+      "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "skillName": "vercel-react-best-practices",
+      "skillPath": "skills/react-best-practices/SKILL.md",
       "source": "vercel-labs/agent-skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "502eb06700e2c3cb1bd7f710860528f72281320bd5171a2087b05a090b573dc1"
+      "sourceType": "github"
     },
     "react-hook-form": {
+      "commit": "cf93c57cac89d6fc3e4194686000411567f5caf3",
+      "computedHash": "1bf04dd22b6b89e075c1418fe864698ae9973fdd6a0a93d76c69bdd7edcacb27",
+      "installMode": "copy",
+      "ref": "cf93c57cac89d6fc3e4194686000411567f5caf3",
+      "skillPath": "skills/.curated/react-hook-form/SKILL.md",
       "source": "pproenca/dot-skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "5cac0a77035b36714c95df1f0ccc9955713fbfc87734f189a16f5aac903eccda"
+      "sourceType": "github"
+    },
+    "react-native-best-practices": {
+      "commit": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+      "computedHash": "03a527a04426ca72763396170997a51d6d07600100a549f09915a6b4e8dc10c1",
+      "installMode": "copy",
+      "ref": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+      "skillPath": "skills/react-native-best-practices/SKILL.md",
+      "source": "callstackincubator/agent-skills",
+      "sourceType": "github"
+    },
+    "react-native-brownfield-migration": {
+      "commit": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+      "computedHash": "ae87741cfc3523dc3e39b2440f9594a5cf03162befda89f8f6e1fdb2d0a1fa68",
+      "installMode": "copy",
+      "ref": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+      "skillPath": "skills/react-native-brownfield-migration/SKILL.md",
+      "source": "callstackincubator/agent-skills",
+      "sourceType": "github"
+    },
+    "react-native-testing": {
+      "commit": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+      "computedHash": "96a28309168c904812ecb5cfbe246df898744348face28c613586aeae23a9600",
+      "installMode": "copy",
+      "ref": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+      "skillPath": "plugins/vendored/.agents/skills/react-native-testing/SKILL.md",
+      "source": "callstackincubator/agent-skills",
+      "sourceType": "github"
+    },
+    "react-navigation": {
+      "commit": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+      "computedHash": "7c68186b107a625be4e3a71157b5ee88af843b3b5d48aab03363239134d4844c",
+      "installMode": "copy",
+      "ref": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+      "skillPath": "skills/react-navigation/SKILL.md",
+      "source": "callstackincubator/agent-skills",
+      "sourceType": "github"
     },
     "ruby": {
+      "computedHash": "",
       "source": "lucianghinda/superpowers-ruby",
-      "sourceType": "autoskills-registry",
-      "computedHash": "3747fdec2cfd63444b9b4a0c6db092f753575a80cfb1c838606ee28eaf30268b"
+      "sourceType": "autoskills-registry"
     },
     "seo": {
+      "computedHash": "",
       "source": "addyosmani/web-quality-skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "c184da724d1c61ad077f27418ea8e7e88fd54bcdf98165e18be7e4681cbd5e20"
+      "sourceType": "autoskills-registry"
+    },
+    "swmansion-react-native-best-practices": {
+      "commit": "c957b4e0874ec9b907911478a0d44508e12e6787",
+      "computedHash": "33c4d1347910dec68890a02e8a774987a4ffd5f82445f2d6dad321aeaf8f1fd0",
+      "installMode": "copy",
+      "ref": "c957b4e0874ec9b907911478a0d44508e12e6787",
+      "skillName": "react-native-best-practices",
+      "skillPath": "skills/react-native-best-practices/SKILL.md",
+      "source": "software-mansion-labs/skills",
+      "sourceType": "github"
     },
     "typescript-advanced-types": {
+      "commit": "a9ef5575c0232ded3cc5fcdce09bc4cef249d1b5",
+      "computedHash": "b5d0037172e60e7a98f18d6689e0059f247e46fc8e3f75333f5dee1042eb6b81",
+      "installMode": "copy",
+      "ref": "a9ef5575c0232ded3cc5fcdce09bc4cef249d1b5",
+      "skillPath": "plugins/javascript-typescript/skills/typescript-advanced-types/SKILL.md",
       "source": "wshobson/agents",
-      "sourceType": "autoskills-registry",
-      "computedHash": "5ca0e177c6aaaba1889255691224daafdb7d71f317cc70bede1590d3907ded42"
+      "sourceType": "github"
+    },
+    "upgrading-react-native": {
+      "commit": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+      "computedHash": "c35cbd36fed8075e657160bee9cc7f06c839a008595a5b2f5b65480b865cfbf6",
+      "installMode": "copy",
+      "ref": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+      "skillPath": "skills/upgrading-react-native/SKILL.md",
+      "source": "callstackincubator/agent-skills",
+      "sourceType": "github"
+    },
+    "vercel-react-native-skills": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "90da57bae48f3e5c53c0aa83348a246c535f1fe7a27e2df12082542edd4fe642",
+      "installMode": "copy",
+      "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "skillPath": "skills/react-native-skills/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
