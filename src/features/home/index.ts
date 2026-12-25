@@ -1,6 +1,2 @@
-/**
- * HOME FEATURE — BARREL EXPORT
- */
-export * from './screens/index';
-export * from './hooks/index';
-export * from './services/index';
+// Những gì phần home cho bên ngoài dùng
+export { HomeScreen } from './screens/HomeScreen';

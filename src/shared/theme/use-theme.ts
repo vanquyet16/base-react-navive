@@ -1,32 +1,13 @@
-/**
- * USE THEME HOOK
- * ==============
- * Hook để access current theme trong components.
- * Integrates với Zustand store cho theme switching.
- * 
- */
+import { useColorScheme } from 'react-native';
+import { useSettingsStore } from '@/shared/store/settings-store';
+import { darkTheme, lightTheme, type Theme } from './theme';
 
-import { useThemeMode } from '@/shared/store/selectors';
-import { getTheme, type Theme } from './theme';
-
-/**
- * useTheme Hook
- * Returns current theme object based on store state
- * 
- * @example
- * const theme = useTheme();
- * const { colors, spacing } = theme;
- */
+// Lấy bộ màu đang dùng. Component cần màu thì gọi hook này, không tự viết mã màu.
 export const useTheme = (): Theme => {
-    const themeName = useThemeMode();
-    return getTheme(themeName);
-};
+  const mode = useSettingsStore(state => state.themeMode);
+  const systemScheme = useColorScheme();
 
-/**
- * useIsDarkMode Hook
- * Convenience hook để check dark mode
- */
-export const useIsDarkMode = (): boolean => {
-    const theme = useTheme();
-    return theme.isDark;
+  // Chọn "theo máy" thì nhìn cài đặt sáng/tối của điện thoại
+  const scheme = mode === 'system' ? systemScheme : mode;
+  return scheme === 'dark' ? darkTheme : lightTheme;
 };

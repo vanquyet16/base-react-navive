@@ -1,90 +1,49 @@
-/* eslint-disable no-undef */
-/**
- * JEST SETUP CONFIGURATION
- * ========================
- * Mock các native modules cho môi trường kiểm thử Jest.
- */
+/* eslint-env jest */
 
-// 1. Mock Worklets (Cần thiết cho Reanimated v4 / Worklets v0.7+)
-jest.mock('react-native-worklets', () => {
-  try {
-    return require('react-native-worklets/lib/module/mock');
-  } catch {
-    return {
-      createWorkletRuntime: jest.fn(),
-      runOnRuntime: jest.fn(fn => fn),
-      scheduleOnRuntime: jest.fn(fn => fn()),
-    };
-  }
-});
+// Giả lập các phần native, vì test chạy trên Node chứ không phải trên điện thoại
+jest.mock('react-native-worklets', () => require('react-native-worklets/lib/module/mock'));
+jest.mock('react-native-reanimated', () => require('react-native-reanimated/mock'));
+jest.mock(
+  'react-native-safe-area-context',
+  () => require('react-native-safe-area-context/jest/mock').default,
+);
+jest.mock('@react-native-community/netinfo', () =>
+  require('@react-native-community/netinfo/jest/netinfo-mock.js'),
+);
+jest.mock('react-native-bootsplash', () => ({ hide: jest.fn(() => Promise.resolve()) }));
+jest.mock('react-native-vector-icons/Feather', () => 'Feather');
+jest.mock('react-native-vector-icons/MaterialCommunityIcons', () => 'MaterialCommunityIcons');
+jest.mock('react-native-config', () => ({ API_URL: 'https://api.test' }));
 
-// 2. Mock Gesture Handler
-require('react-native-gesture-handler/jestSetup');
-
-// 3. Mock Reanimated
-jest.mock('react-native-reanimated', () => {
-  const Reanimated = require('react-native-reanimated/mock');
-  Reanimated.default.call = () => {};
-  return Reanimated;
-});
-
-// 4. Mock React Native BootSplash
-jest.mock('react-native-bootsplash', () => ({
-  hide: jest.fn().mockResolvedValue(true),
-  isVisible: jest.fn().mockResolvedValue(false),
-  useHideAnimation: jest.fn().mockReturnValue({ container: {}, logo: {}, brand: {} }),
-}));
-
-// 5. Mock React Native MMKV
-jest.mock('react-native-mmkv', () => {
-  const storageMap = new Map();
+// Keychain giả, nhớ dữ liệu trong bộ nhớ
+jest.mock('react-native-keychain', () => {
+  let saved = false;
   return {
-    MMKV: jest.fn().mockImplementation(() => ({
-      getString: jest.fn((key) => storageMap.get(key) ?? null),
-      set: jest.fn((key, value) => storageMap.set(key, value)),
-      delete: jest.fn((key) => storageMap.delete(key)),
-      clearAll: jest.fn(() => storageMap.clear()),
-    })),
+    ACCESSIBLE: { AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY: 'AfterFirstUnlockThisDeviceOnly' },
+    getGenericPassword: jest.fn(async () => saved),
+    setGenericPassword: jest.fn(async (username, password) => {
+      saved = { username, password };
+      return saved;
+    }),
+    resetGenericPassword: jest.fn(async () => {
+      saved = false;
+      return true;
+    }),
   };
 });
 
-// 6. Mock React Native Toast Message
-jest.mock('react-native-toast-message', () => ({
-  show: jest.fn(),
-  hide: jest.fn(),
-}));
-
-// 7. Mock React Native Vector Icons
-jest.mock('react-native-vector-icons/MaterialCommunityIcons', () => 'Icon');
-jest.mock('react-native-vector-icons/Feather', () => 'Icon');
-jest.mock('react-native-vector-icons/AntDesign', () => 'Icon');
-
-// 8. Mock Safe Area Context
-jest.mock('react-native-safe-area-context', () => {
-  const inset = { top: 0, right: 0, bottom: 0, left: 0 };
-  return {
-    SafeAreaProvider: ({ children }) => children,
-    SafeAreaConsumer: ({ children }) => children(inset),
-    SafeAreaView: ({ children }) => children,
-    useSafeAreaInsets: () => inset,
-  };
-});
-
-// 9. Mock React Native Blob Util
-jest.mock('react-native-blob-util', () => ({
-  fs: {
-    dirs: {
-      DocumentDir: '/documents',
-      CacheDir: '/cache',
-      DownloadDir: '/downloads',
-    },
-    exists: jest.fn().mockResolvedValue(true),
-    writeFile: jest.fn().mockResolvedValue(true),
-    unlink: jest.fn().mockResolvedValue(true),
+// MMKV giả, nhớ dữ liệu trong bộ nhớ
+jest.mock('react-native-mmkv', () => ({
+  MMKV: class {
+    data = new Map();
+    getString = key => this.data.get(key);
+    set = (key, value) => this.data.set(key, value);
+    delete = key => this.data.delete(key);
   },
-  config: jest.fn().mockReturnThis(),
-  fetch: jest.fn().mockResolvedValue({
-    info: () => ({ status: 200 }),
-    path: () => '/path/to/file',
-  }),
 }));
+
+// Log của app chỉ làm rối kết quả test. Riêng `console.error` vẫn để hiện vì đó là lỗi thật của React.
+beforeEach(() => {
+  jest.spyOn(console, 'debug').mockImplementation(() => undefined);
+  jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+});

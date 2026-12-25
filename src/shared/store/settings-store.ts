@@ -1,90 +1,39 @@
-/**
- * SETTINGS STORE (Zustand Slice)
- * ===============================
- * Quản lý app settings: theme, language, preferences.
- * Persist vào storage để maintain across app restarts.
- * 
- */
+import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
+import { persistStorage } from './storage';
 
-import { StateCreator } from 'zustand';
-import type { Theme, Language } from '@/shared/types/common';
-import type { AppStoreState } from './app-store';
+export type ThemeMode = 'light' | 'dark' | 'system';
 
-/**
- * Settings Store State
- */
-export interface SettingsState {
-    // State
-    theme: Theme;
-    language: Language;
-    notificationsEnabled: boolean;
-
-    // Actions
-    setTheme: (theme: Theme) => void;
-    setLanguage: (language: Language) => void;
-    setNotificationsEnabled: (enabled: boolean) => void;
-    resetSettings: () => void;
+interface SettingsState {
+  themeMode: ThemeMode;
+  setThemeMode: (mode: ThemeMode) => void;
 }
 
-/**
- * Default settings
- */
-const defaultSettings: Pick<
-    SettingsState,
-    'theme' | 'language' | 'notificationsEnabled'
-> = {
-    theme: 'light',
-    language: 'vi',
-    notificationsEnabled: true,
+// Chuyển dữ liệu của bản cũ sang dạng mới. Bản 0 lưu giao diện dưới tên `theme`.
+// Lần sau đổi cấu trúc thì tăng `version` bên dưới và thêm một bước ở đây.
+export const migrateSettings = (
+  saved: unknown,
+  version: number,
+): Pick<SettingsState, 'themeMode'> => {
+  const old = (saved ?? {}) as { theme?: ThemeMode; themeMode?: ThemeMode };
+  return { themeMode: (version === 0 ? old.theme : old.themeMode) ?? 'light' };
 };
 
-/**
- * Create settings slice
- */
-export const createSettingsSlice: StateCreator<
-    AppStoreState,
-    [],
-    [],
-    SettingsState
-> = (set) => ({
-    ...defaultSettings,
-
-    /**
-     * Set theme (light/dark)
-     */
-    setTheme: (theme) => {
-        set({ theme });
+// Cài đặt của người dùng, tự lưu xuống máy và còn nguyên khi mở lại app
+export const useSettingsStore = create<SettingsState>()(
+  persist(
+    set => ({
+      themeMode: 'light',
+      // Đổi giao diện sáng, tối hoặc theo máy
+      setThemeMode: themeMode => set({ themeMode }),
+    }),
+    {
+      name: 'app-store',
+      version: 1,
+      storage: createJSONStorage(() => persistStorage),
+      // Chỉ lưu dữ liệu, không lưu hàm
+      partialize: state => ({ themeMode: state.themeMode }),
+      migrate: (saved, version) => migrateSettings(saved, version) as SettingsState,
     },
-
-    /**
-     * Set language
-     */
-    setLanguage: (language) => {
-        set({ language });
-    },
-
-    /**
-     * Toggle notifications
-     */
-    setNotificationsEnabled: (enabled) => {
-        set({ notificationsEnabled: enabled });
-    },
-
-    /**
-     * Reset về default settings
-     */
-    resetSettings: () => {
-        set(defaultSettings);
-    },
-});
-
-/**
- * Settings selectors
- */
-export const settingsSelectors = {
-    theme: (state: SettingsState) => state.theme,
-    language: (state: SettingsState) => state.language,
-    notificationsEnabled: (state: SettingsState) =>
-        state.notificationsEnabled,
-    isDarkMode: (state: SettingsState) => state.theme === 'dark',
-};
+  ),
+);

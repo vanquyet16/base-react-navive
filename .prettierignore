@@ -1,0 +1,7 @@
+.claude/
+.agents/
+android/
+ios/
+coverage/
+src/assets/
+skills-lock.json

@@ -1,84 +1,37 @@
-import React, { memo } from 'react';
-import {
-  View,
-  ScrollView,
-  KeyboardAvoidingView,
-  Platform,
-} from 'react-native';
-import { moderateScale, moderateVerticalScale } from 'react-native-size-matters';
+import { View } from 'react-native';
+import { Screen } from '@/components/layout/Screen';
+import { Logo, Text } from '@/components/ui';
 import { createStyles } from '@/shared/theme/create-styles';
-import Header from '../components/Header';
-import Main from '../components/Main';
-import Footer from '../components/Footer';
-import { LabelDivider, Spacer } from '@/components/base';
+import { LoginForm } from '../components/LoginForm';
 
-const LoginScreen = memo(() => {
+// Màn đăng nhập, chỉ lắp ghép các phần lại
+export const LoginScreen = () => {
   const styles = useStyles();
 
   return (
-    <KeyboardAvoidingView
-      style={styles.keyboardAvoidingView}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      keyboardVerticalOffset={
-        Platform.OS === 'ios'
-          ? moderateVerticalScale(-20)
-          : moderateVerticalScale(20)
-      }
-    >
-      <ScrollView
-        style={styles.container}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
-        keyboardShouldPersistTaps="handled"
-      >
-        <View style={styles.overscrollBackground} />
-        <Header />
-        <View style={styles.content}>
-          <Main />
-          <LabelDivider text="Hoặc đăng nhập bằng" />
-          <Footer />
+    <Screen scroll>
+      <View style={styles.content}>
+        <View style={styles.header}>
+          <Logo />
+          <Text variant="h3" align="center" accessibilityRole="header">
+            Đăng nhập
+          </Text>
         </View>
-      </ScrollView>
-      <Spacer size={5} />
-    </KeyboardAvoidingView>
+        <LoginForm />
+      </View>
+    </Screen>
   );
-});
-export default LoginScreen;
+};
 
-/**
- * Styles với theme integration
- */
-
-const useStyles = createStyles(
-  theme => ({
-    keyboardAvoidingView: {
-      flex: 1,
-      backgroundColor: theme.colors.background, // #f5f7fa từ theme
-    },
-    container: {
-      flex: 1,
-      backgroundColor: theme.colors.white,
-    },
-    overscrollBackground: {
-      position: 'absolute',
-      top: -1000,
-      left: 0,
-      right: 0,
-      height: 1000,
-      backgroundColor: theme.colors.primary,
-    },
-    scrollContent: {
-      flexGrow: 1,
-    },
-
-    content: {
-      flex: 1,
-      backgroundColor: theme.colors.white,
-      marginTop: moderateScale(-30), // Overlap header
-      borderTopLeftRadius: moderateScale(30),
-      borderTopRightRadius: moderateScale(30),
-      paddingTop: moderateScale(20),
-    },
-  }),
-  true,
-);
+const useStyles = createStyles((_theme, rs) => ({
+  content: {
+    flex: 1,
+    justifyContent: 'center',
+    // Trên tablet form nằm giữa và không bị kéo quá rộng
+    alignSelf: 'center',
+    width: rs.contentWidth,
+    padding: rs.space(24),
+    gap: rs.space(32),
+  },
+  header: { alignItems: 'center', gap: rs.space(16) },
+}));

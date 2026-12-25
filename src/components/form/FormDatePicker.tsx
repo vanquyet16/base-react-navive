@@ -1,92 +1,32 @@
-import React, { memo, useMemo, useCallback, useState } from 'react';
-import { CustomDatePicker, CustomPickerInput } from '@/components/base';
+import { useController, type FieldValues, type UseControllerProps } from 'react-hook-form';
+import { DatePicker, type DatePickerProps } from '@/components/ui';
 
-interface FormDatePickerProps {
-  value: Date | null;
-  onChange: (date: Date | null) => void;
-  placeholder?: string;
-  label?: string;
-  minDate?: Date;
-  maxDate?: Date;
-  error?: string;
-  disabled?: boolean;
-  /** Label transformation (default: uppercase) */
-  labelTransform?: 'none' | 'capitalize' | 'uppercase' | 'lowercase';
-}
+type FormDatePickerProps<T extends FieldValues> = UseControllerProps<T> &
+  Omit<DatePickerProps, 'value' | 'onChange' | 'error'>;
 
-/**
- * FormDatePicker Component
- * ==========================
- * Component input chọn ngày tự động quản lý modal picker.
- * Tích hợp sẵn với React Hook Form.
- * UI được tách biệt trong CustomPickerInput.
- */
-export const FormDatePicker: React.FC<FormDatePickerProps> = memo(
-  ({
-    value,
-    onChange,
-    placeholder = 'dd/mm/yyyy',
-    label,
-    minDate,
-    maxDate,
-    error,
-    disabled = false,
-    labelTransform = 'uppercase',
-  }) => {
-    const [pickerVisible, setPickerVisible] = useState(false);
+// Ô chọn ngày nối sẵn với form, giá trị trong form là `Date | null`
+export const FormDatePicker = <T extends FieldValues>({
+  control,
+  name,
+  rules,
+  defaultValue,
+  shouldUnregister,
+  ...pickerProps
+}: FormDatePickerProps<T>) => {
+  const { field, fieldState } = useController({
+    control,
+    name,
+    rules,
+    defaultValue,
+    shouldUnregister,
+  });
 
-    // Format date for display
-    const displayDate = useMemo(() => {
-      if (!value) return '';
-      return value.toLocaleDateString('vi-VN');
-    }, [value]);
-
-    // Handlers
-    const handlePress = useCallback(() => {
-      if (!disabled) {
-        setPickerVisible(true);
-      }
-    }, [disabled]);
-
-    const handleSelectDate = useCallback(
-      (date: Date) => {
-        onChange(date);
-        setPickerVisible(false);
-      },
-      [onChange],
-    );
-
-    const handleClose = useCallback(() => {
-      setPickerVisible(false);
-    }, []);
-
-    return (
-      <>
-        {/* Input UI */}
-        <CustomPickerInput
-          label={label}
-          labelTransform={labelTransform}
-          placeholder={placeholder}
-          value={displayDate}
-          onPress={handlePress}
-          error={error}
-          disabled={disabled}
-          rightIconName="calendar"
-        />
-
-        {/* Date Picker Modal */}
-        <CustomDatePicker
-          visible={pickerVisible}
-          onClose={handleClose}
-          onSelectDate={handleSelectDate}
-          selectedDate={value}
-          minDate={minDate}
-          maxDate={maxDate}
-          title={label || 'Chọn ngày'}
-        />
-      </>
-    );
-  },
-);
-
-export default FormDatePicker;
+  return (
+    <DatePicker
+      {...pickerProps}
+      value={field.value ?? null}
+      onChange={field.onChange}
+      error={fieldState.error?.message}
+    />
+  );
+};
