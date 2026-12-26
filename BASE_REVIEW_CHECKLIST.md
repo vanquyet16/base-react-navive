@@ -51,44 +51,105 @@
 - [ ] Build iOS (cần máy Mac có Xcode)
 - [ ] Đo fps trên bản release
 
-## 4. Các lỗi cũ
+## 4. Tiến độ 69 lỗi của checklist gốc
 
-### Đăng nhập, phiên, token
+Tiến độ: ✅ xong · 🟡 xong một phần · ⏳ chờ làm · 🙋 chờ thông tin từ bạn · 📱 đã sửa, cần nhìn lại trên máy thật
 
-- [x] Sai mật khẩu làm lặp vô hạn request đăng xuất
-- [x] Đăng xuất từ menu không xóa token
-- [x] Hàm của auth service mất `this`, API đăng xuất không bao giờ được gọi
-- [x] Refresh token hỏng nhưng không về màn Login
-- [x] Mở app lúc mất mạng là bị đăng xuất
-- [x] Token lưu không mã hóa, log in cả token và mật khẩu
-- [x] Hạn của token cũ đè lên token mới
+**65 đã xử lý, 3 xong một phần, 1 chưa làm.**
 
-### Thông báo lỗi và dữ liệu
+### P0: sửa ngay (11/12)
 
-- [x] Toast không bao giờ hiện, mỗi lỗi chỉ hiện 5 lần
-- [x] Mọi lỗi HTTP ra cùng một câu
-- [x] Request ghi dữ liệu tự gửi lại, dễ tạo trùng
-- [x] Có mạng lại không tự tải lại dữ liệu
-- [x] Nút "Thử lại" không có tác dụng
+| Mã    | Lỗi                                 | Cách sửa                                                 | Tiến độ             |
+| ----- | ----------------------------------- | -------------------------------------------------------- | ------------------- |
+| P0-1  | Sai mật khẩu gây lặp request        | Login đánh dấu `skipAuth`, gặp 401 không làm mới token   | ✅                  |
+| P0-2  | Đăng xuất từ menu không xóa token   | Menu dùng `useLogout`, dọn hết trong `endSession`        | ✅                  |
+| P0-3  | Hàm service mất `this`              | Bỏ class, dùng hàm thường trong `authApi`                | ✅                  |
+| P0-4  | Refresh token hỏng, không về Login  | Dọn phiên, màn hình tự đổi theo người dùng               | ✅                  |
+| P0-5  | Mất mạng lúc mở app là bị đăng xuất | Chỉ xóa khi server từ chối token, còn lại hiện "Thử lại" | ✅                  |
+| P0-6  | Token không mã hóa                  | Lưu bằng Keychain, Keystore                              | ✅                  |
+| P0-7  | Log in cả token                     | `logger` che mật khẩu, token trước khi in                | ✅                  |
+| P0-8  | Toast không hiện                    | Đặt `ToastHost` một lần ở `App.tsx`                      | ✅                  |
+| P0-9  | Mọi lỗi ra cùng một câu             | `HttpError` phân loại, `getErrorMessage` chọn câu        | ✅                  |
+| P0-10 | Request ghi dữ liệu tự gửi lại      | Tắt thử lại cho mutation                                 | ✅                  |
+| P0-11 | Release ký bằng khóa debug          | Đọc khóa từ biến môi trường, thiếu thì dừng build        | ✅                  |
+| P0-12 | iOS còn thông tin mẫu               | Đã bỏ quyền vị trí rỗng; còn đổi bundle id               | 🟡 🙋 cần bundle id |
 
-### Responsive và giao diện
+### Responsive (13/13)
 
-- [x] Điện thoại xoay ngang bị nhận là tablet
-- [x] Ba cách tính kích thước chạy song song, icon bị nhân tỉ lệ hai lần
-- [x] Nút bị khóa trông như đang bật, tab đang chọn mất màu nền
-- [x] Thanh tab che nội dung
-- [x] Thiếu nhãn cho trình đọc màn hình và `testID`
-- [x] Ô nhập không nhảy sang ô kế tiếp, bàn phím che ô nhập
+| Mã   | Lỗi                                | Cách sửa                                     | Tiến độ |
+| ---- | ---------------------------------- | -------------------------------------------- | ------- |
+| R-1  | Nhầm điện thoại ngang là tablet    | Xét cạnh ngắn từ 600                         | ✅      |
+| R-2  | Xoay máy là chữ, nút phình ra      | Tính tỉ lệ theo cạnh ngắn                    | ✅      |
+| R-3  | Kích thước không giới hạn          | Đặt mức nhỏ nhất, lớn nhất cho từng loại     | ✅      |
+| R-4  | `select()`, `columns()` ngược nhau | Chỉ giữ `select({ phone, tablet })`          | ✅      |
+| R-5  | Bề rộng nội dung nhảy cỡ           | `contentWidth` tối đa 640                    | ✅      |
+| R-6  | Ba cách tính song song             | Còn một `useResponsive`, gỡ `size-matters`   | ✅      |
+| R-7  | Icon nhân tỉ lệ hai lần            | Chỉ `Icon` tự tính                           | ✅      |
+| R-8  | Nhầm iPhone là tablet              | Xóa cách nhận theo mật độ điểm ảnh           | ✅      |
+| R-9  | Chỉ tính một lần ở đầu file        | Tính trong hook, xoay máy thì tính lại       | ✅      |
+| R-10 | Nhiều hàm trùng tên                | Còn `space`, `size`, `controlHeight`, `text` | ✅      |
+| R-11 | Còn px viết cứng                   | ESLint báo lỗi                               | ✅      |
+| R-12 | iPad chạy chế độ iPhone            | Khai báo hỗ trợ cả iPhone và iPad            | ✅ 📱   |
+| R-13 | Tài liệu mâu thuẫn                 | Gom về `CLAUDE.md`                           | ✅      |
 
-### Cấu trúc và cấu hình
+### P1: giao diện và hành vi (19/20)
 
-- [x] Import sai tầng, vòng import 13 file, 27 file không dùng
-- [x] Component trùng nhau, nghiệp vụ và demo của dự án cũ
-- [x] 83 chỗ `any`, 60 mã màu viết cứng, 108 file sai định dạng
-- [x] Địa chỉ API viết cứng, không có môi trường staging
-- [x] Release Android ký bằng khóa debug, chưa bật R8
-- [x] CI không chạy typecheck, lint và test
-- [x] iOS xin quyền vị trí với mô tả rỗng, chưa khai báo hỗ trợ iPad
+| Mã    | Lỗi                                  | Cách sửa                                      | Tiến độ                        |
+| ----- | ------------------------------------ | --------------------------------------------- | ------------------------------ |
+| P1-1  | Nút bị khóa trông như đang bật       | `Touchable` làm mờ ở một chỗ                  | ✅                             |
+| P1-2  | Tab đang chọn mất màu nền            | Dùng màu theo vai trò trong theme             | ✅                             |
+| P1-3  | Thanh tab che nội dung               | Bỏ `position: absolute`                       | ✅ 📱                          |
+| P1-4  | Menu điều hướng sai với bản 7        | Điều hướng lồng theo `navigation/types.ts`    | ✅                             |
+| P1-5  | "Thử lại" không tác dụng             | Tách lỗi khởi động khỏi `ErrorBoundary`       | ✅                             |
+| P1-6  | Icon không hiện trên iOS             | Chỉ dùng 2 bộ, khai báo đủ trong `Info.plist` | ✅ 📱                          |
+| P1-7  | Tên icon không tồn tại               | Kiểu `IconName` để TypeScript kiểm tra        | ✅                             |
+| P1-8  | Hạn token cũ đè token mới            | Bỏ mốc hạn lưu ở máy, dựa vào 401 của server  | ✅                             |
+| P1-9  | Lỗi form bị ném ra ngoài             | Gửi bằng `mutate`, lỗi tự thành toast         | ✅                             |
+| P1-10 | Mỗi lỗi chỉ hiện 5 lần               | Bỏ bộ đếm                                     | ✅                             |
+| P1-11 | Tài khoản rỗng hoặc `...` vẫn hợp lệ | Đã chặn để trống; `...` để server kiểm tra    | 🟡 🙋 cần quy định của backend |
+| P1-12 | Có mạng lại không tải lại            | `watchAppStatus` nối NetInfo với React Query  | ✅                             |
+| P1-13 | Màn hình cố tình chờ 1 giây          | Xóa LazyScreen                                | ✅                             |
+| P1-14 | Danh sách lỗi khi truyền footer      | Viết lại `List`                               | ✅                             |
+| P1-15 | Prop không còn trong bản 7           | Bỏ prop và các file `.d.ts` che lỗi           | ✅                             |
+| P1-16 | Form thiếu xử lý bàn phím            | `Screen` tránh bàn phím, bấm "Tiếp" nhảy ô    | ✅ 📱                          |
+| P1-17 | Prop khai báo mà không dùng          | Bỏ hết khi viết lại                           | ✅                             |
+| P1-18 | Chức năng rỗng hoặc giả              | Xóa quên mật khẩu, sinh trắc học, VNeID giả   | ✅                             |
+| P1-19 | Android 15 vẽ tràn viền              | Bật edge-to-edge, chừa chỗ trong `Screen`     | ✅ 📱                          |
+| P1-20 | Thiếu trình đọc màn hình, `testID`   | Thêm và test từng component `ui/`             | ✅                             |
+
+### Cấu trúc (11/11)
+
+| Mã   | Lỗi                       | Cách sửa                                     | Tiến độ |
+| ---- | ------------------------- | -------------------------------------------- | ------- |
+| S-1  | Import sai tầng           | ESLint chặn import ngược                     | ✅      |
+| S-2  | Vòng import 13 file       | Import thẳng file, `yarn structure` kiểm tra | ✅      |
+| S-3  | 27 file không dùng        | Xóa, `yarn structure` kiểm tra               | ✅      |
+| S-4  | Component trùng chức năng | Mỗi việc giữ một component                   | ✅      |
+| S-5  | Nghiệp vụ dự án cũ        | Xóa, còn ở nhánh lưu trữ                     | ✅      |
+| S-6  | File demo lẫn code thật   | Xóa                                          | ✅      |
+| S-7  | Tên file không thống nhất | Đặt lại, `yarn structure` kiểm tra           | ✅      |
+| S-8  | File rác trong git        | Xóa                                          | ✅      |
+| S-9  | Ảnh không dùng            | 13,4 MB còn dưới 1 MB                        | ✅      |
+| S-10 | Hai file lock             | Chỉ giữ `yarn.lock`                          | ✅      |
+| S-11 | README sai với code       | Viết lại ngắn gọn                            | ✅      |
+
+### Cấu hình và thư viện (11/13)
+
+| Mã   | Lỗi                                | Cách sửa                                             | Tiến độ             |
+| ---- | ---------------------------------- | ---------------------------------------------------- | ------------------- |
+| C-1  | Địa chỉ API viết cứng              | Chuyển vào `.env`, `.env.staging`, `.env.production` | ✅                  |
+| C-2  | Hằng số trùng lặp                  | Mỗi hằng số đặt cạnh nơi dùng                        | ✅                  |
+| C-3  | CI thiếu kiểm tra                  | `ci.yml` chạy đủ 5 bước                              | ✅                  |
+| C-4  | 108 file sai định dạng             | Chạy Prettier; CI kiểm tra, không dùng husky         | ✅                  |
+| C-5  | Test quá ít                        | Từ 15 lên 136                                        | ✅                  |
+| C-6  | 83 chỗ `any`                       | Còn 0, ESLint chặn                                   | ✅                  |
+| C-7  | Theme thiếu nền tảng               | Thêm cỡ chữ, bo góc, khoảng cách, màu theo vai trò   | ✅                  |
+| C-8  | Dữ liệu lưu máy không có phiên bản | Thêm `version` và `migrateSettings`                  | ✅                  |
+| C-9  | Cài đặt ngôn ngữ vô dụng           | Bỏ cài đặt này                                       | ✅                  |
+| C-10 | Chưa theo dõi lỗi production       | Gắn Sentry hoặc Crashlytics vào `ErrorBoundary`      | ⏳ 🙋 cần tài khoản |
+| C-11 | Điều hướng chưa đủ                 | Đã có theme; còn thêm `linking` cho deep link        | 🟡 🙋 cần tên miền  |
+| C-12 | Thư viện nên thay                  | Gỡ fast-image, swiper; nâng FlashList lên v2         | ✅                  |
+| C-13 | Thư viện không dùng                | Gỡ, `yarn structure` kiểm tra                        | ✅                  |
 
 ## 5. Việc cần bạn làm trước khi phát hành
 

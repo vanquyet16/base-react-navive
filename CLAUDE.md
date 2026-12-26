@@ -287,3 +287,17 @@ Lệnh này chạy lần lượt `typecheck`, `lint`, `format:check`, `structure
 - Sửa lỗi thì viết test tái hiện lỗi đó trước.
 - Sửa luồng đăng nhập thì `__tests__/app-flow.test.tsx` và `__tests__/session.test.ts` phải qua.
 - Sửa phần native thì phải build thử trên máy thật hoặc máy ảo. Chưa build thì nói rõ là chưa build.
+
+## 9. Cách viết plan và checklist
+
+- Plan mới nhất luôn đặt **trên đầu** file, plan cũ giữ lại ở dưới để đối chiếu.
+- Mỗi việc là một dòng trong bảng, bắt buộc có cột **Cách sửa** và cột **Tiến độ**:
+
+| #   | Lỗi hoặc việc cần làm     | Cách sửa                       | Tiến độ |
+| --- | ------------------------- | ------------------------------ | ------- |
+| 1   | Sai mật khẩu bị lặp gọi   | Login đánh dấu `skipAuth`      | ✅      |
+| 2   | Chưa có màn Quên mật khẩu | Thêm màn trong `features/auth` | ⏳      |
+
+- Tiến độ: ✅ xong, 🟡 xong một phần, ⏳ chờ làm, 🙋 chờ người dùng, 📱 đã sửa nhưng cần nhìn lại trên máy thật.
+- Làm xong việc nào thì cập nhật dòng đó ngay. Chỉ ghi ✅ khi đã kiểm tra thật.
+- Báo cáo cuối dùng lại đúng bảng này. Danh sách lỗi của base nằm trong `BASE_REVIEW_CHECKLIST.md`.
